@@ -1,0 +1,70 @@
+<svg viewBox="0 0 640 418" xmlns="http://www.w3.org/2000/svg" width="640" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;">
+
+  <!-- Canvas -->
+  <rect width="640" height="418" rx="12" fill="#080E1A"/>
+  <rect x="0.75" y="0.75" width="638.5" height="416.5" rx="11.5" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="6" refX="8" refY="3" orient="auto">
+      <polygon points="0 0,9 3,0 6" fill="#475569"/>
+    </marker>
+  </defs>
+
+  <!-- Source -->
+  <rect x="74" y="14" width="220" height="40" rx="8" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+  <text x="184" y="30" text-anchor="middle" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="1.5">SOURCE</text>
+  <text x="184" y="46" text-anchor="middle" fill="#CBD5E1" font-size="11.5">Raw CSVs · Google Drive</text>
+
+  <!-- Arrow Source → Bronze -->
+  <line x1="184" y1="54" x2="184" y2="71" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Bronze -->
+  <rect x="14" y="73" width="340" height="88" rx="10" fill="#18100A" stroke="#D97706" stroke-width="1.5"/>
+  <text x="30" y="92" fill="#F59E0B" font-size="8.5" font-weight="700" letter-spacing="1.5">BRONZE  ·  RAW INGESTION</text>
+  <line x1="30" y1="98" x2="346" y2="98" stroke="#D97706" stroke-width="0.5" opacity="0.3"/>
+  <text x="30" y="116" fill="#FDE68A" font-size="11.5" font-weight="600">Schema-inferred Delta tables · data kept as-is</text>
+  <text x="30" y="134" fill="#FEF3C7" font-size="10" opacity="0.75">Null-rate QC check per table</text>
+
+  <!-- Arrow Bronze → Silver -->
+  <line x1="184" y1="161" x2="184" y2="179" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Silver -->
+  <rect x="14" y="181" width="340" height="100" rx="10" fill="#0B1220" stroke="#64748B" stroke-width="1.5"/>
+  <text x="30" y="200" fill="#94A3B8" font-size="8.5" font-weight="700" letter-spacing="1.5">SILVER  ·  CLEANSE &amp; JOIN</text>
+  <line x1="30" y1="206" x2="346" y2="206" stroke="#64748B" stroke-width="0.5" opacity="0.3"/>
+  <text x="30" y="224" fill="#E2E8F0" font-size="11.5" font-weight="600">Timestamp casting · joins · derived columns</text>
+  <text x="30" y="242" fill="#94A3B8" font-size="10">orders_enriched · order_items_enriched</text>
+  <text x="30" y="258" fill="#94A3B8" font-size="10">reviews_cleansed · delivery_days · is_late</text>
+
+  <!-- Arrow Silver → Gold -->
+  <line x1="184" y1="281" x2="184" y2="299" stroke="#475569" stroke-width="1.5" marker-end="url(#a)"/>
+
+  <!-- Gold -->
+  <rect x="14" y="301" width="340" height="100" rx="10" fill="#15100A" stroke="#CA8A04" stroke-width="1.5"/>
+  <text x="30" y="320" fill="#EAB308" font-size="8.5" font-weight="700" letter-spacing="1.5">GOLD  ·  BUSINESS MARTS</text>
+  <line x1="30" y1="326" x2="346" y2="326" stroke="#CA8A04" stroke-width="0.5" opacity="0.3"/>
+  <text x="30" y="344" fill="#FEF08A" font-size="11.5" font-weight="600">Aggregated, query-ready Delta tables</text>
+  <text x="30" y="362" fill="#FEF9C3" font-size="10">seller_performance · order_funnel · delivery_sla</text>
+  <text x="30" y="378" fill="#CA8A04" font-size="10" opacity="0.7">Revenue rank · late delivery % · funnel share</text>
+
+  <!-- Dashed connectors -->
+  <line x1="354" y1="231" x2="377" y2="231" stroke="#475569" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a)"/>
+  <line x1="354" y1="351" x2="377" y2="351" stroke="#475569" stroke-width="1" stroke-dasharray="4,3" marker-end="url(#a)"/>
+
+  <!-- Structured Streaming -->
+  <rect x="380" y="181" width="234" height="100" rx="10" fill="#0C1520" stroke="#2C4A65" stroke-width="1.5"/>
+  <text x="396" y="200" fill="#3D6585" font-size="8.5" font-weight="700" letter-spacing="1.5">04  ·  STREAMING</text>
+  <line x1="396" y1="206" x2="606" y2="206" stroke="#2C4A65" stroke-width="0.5" opacity="0.4"/>
+  <text x="396" y="224" fill="#7AAAC5" font-size="11" font-weight="600">Structured Streaming</text>
+  <text x="396" y="242" fill="#5A8BA8" font-size="10">Windowed aggregation · watermark</text>
+  <text x="396" y="259" fill="#4A7A98" font-size="10">JSON feed → Delta sink</text>
+
+  <!-- Delta Advanced -->
+  <rect x="380" y="301" width="234" height="100" rx="10" fill="#0F1120" stroke="#2D3055" stroke-width="1.5"/>
+  <text x="396" y="320" fill="#3D4175" font-size="8.5" font-weight="700" letter-spacing="1.5">05  ·  DELTA ADVANCED</text>
+  <line x1="396" y1="326" x2="606" y2="326" stroke="#2D3055" stroke-width="0.5" opacity="0.4"/>
+  <text x="396" y="344" fill="#7880B8" font-size="11" font-weight="600">Delta Lake Optimisations</text>
+  <text x="396" y="362" fill="#5A6098" font-size="10">Time travel · OPTIMISE + ZORDER</text>
+  <text x="396" y="380" fill="#4A5088" font-size="10">Schema evolution · VACUUM</text>
+
+</svg>
